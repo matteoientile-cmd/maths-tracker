@@ -165,7 +165,7 @@ export default function App() {
     if (isDone) {
       await supabase.from('progress').update({ done: false, done_at: null }).eq('exercise_id', id)
     } else {
-      await supabase.from('progress').upsert({ exercise_id: id, done: true, done_at: new Date().toISOString() }, { onConflict: 'exercise_id' })
+      await supabase.from('progress').insert({ exercise_id: id, done: true, done_at: new Date().toISOString() }, )
     }
     setSaving(false)
   }, [doneSet])
